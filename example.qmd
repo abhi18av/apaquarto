@@ -82,7 +82,11 @@ author-note:
     gratitude: ~
     # Example. Because the authors are equal contributors, order of authorship was determined by a fair coin toss.
     authorship-agreements: ~
-abstract: "This document is a template demonstrating the apaquarto format. The template demonstrates the use of in-text citations, possessive citations, masked citations, meta-analytpic citations, block quotes, equations, figures, and tables. Creating appendices is demonstrated."
+abstract: >-
+  This document is a template demonstrating the apaquarto format. The template
+  demonstrates the use of in-text citations, possessive citations, masked
+  citations, meta-analytpic citations, block quotes, equations, figures, and
+  tables. Creating appendices is demonstrated.
 # Put as many keywords at you like
 keywords: 
   - APA Style

@@ -3,7 +3,8 @@
 // counts how many appendixes there are
 #let appendixcounter = counter("appendix")
 // make latex logo
-// https://github.com/typst/typst/discussions/1732#discussioncomment-11286036
+// https://github.com/typst/typst/discussions/1732#discussioncomment-6566999
+// NOTE: @abhi18av Maybe this can be (i) refactored to use metalogo package or (ii) deleted entirely.
 #let TeX = {
   set text(font: "New Computer Modern",)
   let t = "T"
@@ -20,6 +21,8 @@
 }
 
 #let firstlineindent=0.5in
+
+
 
 // documentmode: man
 #let man(
@@ -61,15 +64,25 @@
       columns: (9fr, 1fr),
       align(left)[#upper[#runninghead]],
       align(right)[#context counter(page).display()]
+    ),
+    background: rotate(320deg,
+      text(50pt, fill: rgb("CCCCCC"))[
+        *PREPRINT*
+      ]
     )
+//    background: rotate(320deg,
+//      text(30pt, fill: rgb("059bd1"))[
+//        *PUBLISHED*
+//        doi.org/10.1371/journal.pcbi.1011648
+//      ]
+//    )
+
   )
   
 
   
 
- 
-
-  set table(    
+  set table(
     stroke: (x, y) => (
         top: if y <= 1 { 0.5pt } else { 0pt },
         bottom: .5pt,
@@ -77,9 +90,15 @@
   )
 
   set par(
-    justify: false, 
+    justify: true,
     leading: leading,
     first-line-indent: firstlineindent
+  )
+
+  set par.line(
+    numbering: "1",
+    number-margin: left,
+    number-clearance: 15pt
   )
 
   // Also "leading" space between paragraphs
@@ -111,10 +130,10 @@
     #align(left)[#par[#emph[#it.caption.body]]]
     #align(center)[#it.body]
   ]
-  
+
   // format table captions
   show figure.where(kind: "quarto-float-tbl"): it => block(width: 100%, breakable: false)[#align(left)[
-  
+
     #if int(appendixcounter.display().at(0)) > 0 [
       #heading(level: 2, outlined: false, numbering: none)[#it.supplement #appendixcounter.display("A")#it.counter.display()]
     ] else [
@@ -127,23 +146,21 @@
     set heading(numbering: "1.1")
     
     show heading: set text(size: fontsize)
-
-
- // Redefine headings up to level 5 
+ // Redefine headings up to level 5
   show heading.where(
     level: 1
   ): it => block(width: 100%, below: leading, above: leading)[
     #set align(center)
     #if(numbersections and it.outlined and numberdepth > 0 and counter(heading).get().at(0) > 0) [#counter(heading).display()] #it.body
   ]
-  
+
   show heading.where(
     level: 2
   ): it => block(width: 100%, below: leading, above: leading)[
     #set align(left)
     #if(numbersections and it.outlined and numberdepth > 1 and counter(heading).get().at(0) > 0) [#counter(heading).display()] #it.body
   ]
-  
+
   show heading.where(
     level: 3
   ): it => block(width: 100%, below: leading, above: leading)[
